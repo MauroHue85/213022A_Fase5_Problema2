@@ -1,0 +1,58 @@
+"""
+Curso: Fundamentos de Programación (213022)
+Fase 5 - Evaluación Final POA
+Estudiante: Tiberio Mauricio Huertas Ospina
+Problema 2: Promoción en el menú de un restaurante
+"""
+
+CATEGORIA_PROMO = "Platos Fuertes"
+UMBRAL_PRECIO = 30000
+PORCENTAJE_DESCUENTO = 0.15
+
+
+def calcular_precio_final(categoria, precio_base, categoria_objetivo, umbral):
+
+    if categoria.lower() == categoria_objetivo.lower() and precio_base > umbral:
+        descuento = precio_base * PORCENTAJE_DESCUENTO
+        return precio_base - descuento
+    return precio_base
+
+
+def generar_reporte_menu(matriz_menu, categoria_objetivo, umbral):
+   
+    print("=" * 68)
+    print("REPORTE DE PROMOCIONES - MENÚ DEL RESTAURANTE")
+    print(f"Regla: 15% DCTO en '{categoria_objetivo}' mayores a ${umbral:,.0f}")
+    print("=" * 68)
+    print(f"{'PRODUCTO':<26} | {'PRECIO BASE':>16} | {'PRECIO FINAL':>16}")
+    print("-" * 68)
+
+    for fila in matriz_menu:
+        nombre = fila[0]
+        categoria = fila[1]
+        precio_base = fila[2]
+        precio_final = calcular_precio_final(
+            categoria, precio_base, categoria_objetivo, umbral
+        )
+        print(f"{nombre:<26} | ${precio_base:>15,.0f} | ${precio_final:>15,.0f}")
+
+    print("=" * 68)
+
+
+def main():
+    
+    menu_restaurante = [
+        ["Churrasco Argentino", "Platos Fuertes", 45000],
+        ["Pechuga Gratinada", "Platos Fuertes", 28000],
+        ["Salmón a la Plancha", "Platos Fuertes", 52000],
+        ["Limonada de Coco", "Bebidas", 12000],
+        ["Empanadas Criollas", "Entradas", 15000],
+        ["Volcán de Chocolate", "Postres", 18000],
+        ["Cazuela de Mariscos", "Platos Fuertes", 48000],
+    ]
+
+    generar_reporte_menu(menu_restaurante, CATEGORIA_PROMO, UMBRAL_PRECIO)
+
+
+if __name__ == "__main__":
+    main()
